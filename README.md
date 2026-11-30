@@ -15,4 +15,6 @@ cd inkling-2-small/src && python3 build.py   # writes ../body.html
 python3 shots.py ../index.html /tmp/shots --width 1280   # screenshots + console-error check
 ```
 
+Shared comparison data for both Map pages lives in `common/compare.jsx` (included by each `build.py`).
+
 The landing page source is `landing/body.html`, compiled to `/index.html`.

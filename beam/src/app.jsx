@@ -87,7 +87,7 @@ function Tutorial() {
   const nav = useMemo(() => ({ go, lessons: NAV }), []);
   return (
     <PageLayout title="Beam post-training, explained" themeToggle
-      subtitle="A seven-lesson tutorial on how Reflection turns a midtrained checkpoint into the released Beam model.">
+      subtitle="A nine-lesson tutorial on how Reflection builds Beam: pretraining data, midtraining and post-training.">
       <NavContext.Provider value={nav}>
         <div ref={top} className="flex flex-col gap-8 md:flex-row md:gap-10">
           <Sidebar cur={cur} seen={seen} go={go} jump={jump} />

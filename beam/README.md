@@ -1,7 +1,7 @@
 # Beam post-training, explained
 
-A seven-lesson visual tutorial on the post-training pipeline of Reflection's Beam model, based on the
-[Beam Model Technical Report](https://reflection.ai/documents/beam-model-tech-report), section 4 and section 7.2.
+A nine-lesson visual tutorial on the data and post-training pipeline of Reflection's Beam model, based on the
+[Beam Model Technical Report](https://reflection.ai/documents/beam-model-tech-report), sections 2.2, 3, 4 and 7.2.
 
 View it: https://chtran.github.io/post-training-tutorial/beam/
 

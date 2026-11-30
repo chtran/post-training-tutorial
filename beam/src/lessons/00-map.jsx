@@ -47,6 +47,18 @@ const Plain = ({ title, sub }) => (
 function PipelineFigure() {
   return (
     <div className="flex flex-col items-stretch">
+      <Track label="Pretraining" note="Next-token prediction on curated documents. 23.8T tokens in 16K-token sequences." tint="bg-wash">
+        <StageBox to="pretrain" title="Pretraining data" sub="Web, code, STEM and OCR'd PDFs: 13.7T unique tokens, repeated 1.73 times on average" />
+      </Track>
+      <DownArrow />
+      <Track label="Midtraining" note="Still next-token prediction, on data rewritten to show reasoning. 0.95T tokens." tint="bg-tint-purple">
+        <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
+          <div className="grow basis-0"><StageBox to="midtrain" title="Stage 1 · reasoning and skills" sub="850B tokens at 32K context" /></div>
+          <RightArrow />
+          <div className="grow basis-0"><StageBox to="midtrain" title="Stage 2 · long context" sub="100B tokens at 512K context" /></div>
+        </div>
+      </Track>
+      <DownArrow />
       <div className="mx-auto w-full max-w-[320px]"><Plain title="Midtrained checkpoint" sub="501.3B parameters, 23.4B active per token, 1M-token context" /></div>
       <DownArrow label="copied three times: two experts and, later, the student" />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -95,21 +107,17 @@ function Lesson() {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-3">
-        <h1 className="text-[28px] font-semibold leading-9 text-primary">How Beam is post-trained</h1>
+        <h1 className="text-[28px] font-semibold leading-9 text-primary">How Beam is trained</h1>
         <Lead>
-          Post-training is everything between a model that has read a lot of text and a model you can hand a task to. Beam does
+          Beam's training starts with <b>data</b>: 23.8T tokens of curated pretraining text, then 0.95T tokens of midtraining
+          data rewritten so the reasoning is explicit. Post-training is everything between a model that has read a lot of text and a model you can hand a task to. Beam does
           it by training <b>two experts separately</b>, each with a short supervised phase and then reinforcement learning, and
           then <b>merging them into one model</b> by distillation. The merged model is quantized and paired with a small draft
           model so it is cheap to serve.
         </Lead>
       </header>
 
-      <StatsRow columns={4}>
-        <StatCard label="Rollouts"><StatCardValue>100M+</StatCardValue><StatCardCaption>RL, derisking and MOPD</StatCardCaption></StatCard>
-        <StatCard label="GPUs"><StatCardValue>10.5K</StatCardValue><StatCardCaption>GB300, four weeks</StatCardCaption></StatCard>
-        <StatCard label="RL tasks kept"><StatCardValue>~1M</StatCardValue><StatCardCaption>of several million</StatCardCaption></StatCard>
-        <StatCard label="Active parameters"><StatCardValue>23.4B</StatCardValue><StatCardCaption>of 501.3B total</StatCardCaption></StatCard>
-      </StatsRow>
+      <ModelStats model="beam" />
 
       <Panel title="The pipeline" caption="Each box opens the lesson that explains it; the number is the lesson. Read top to bottom.">
         <PipelineFigure />
@@ -142,10 +150,12 @@ function Lesson() {
         </div>
         <Small>
           Every lesson has three parts: the intuition in plain language, then the math and code, then what the experiments showed,
-          with results that went against expectation marked "Surprising". Lessons can be read in any order; 1 to 5 follow the
-          pipeline, 6 and 7 cover the systems around it.
+          with results that went against expectation marked "Surprising". Lessons can be read in any order; 1 and 2 cover the
+          data, 3 to 7 follow post-training, 8 and 9 cover the systems around it. Architecture is left out on purpose.
         </Small>
       </section>
+
+      <CompareSection current="beam" />
 
       <section className="flex flex-col gap-3">
         <H3>Words used throughout</H3>
