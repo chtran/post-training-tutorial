@@ -8,7 +8,7 @@ Usage: python3 build.py [only-these-lesson-ids ...]   e.g. python3 build.py map 
 import glob, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
 only = set(sys.argv[1:])
-parts = [open(os.path.join(here, "shared.jsx")).read()]
+parts = [open(os.path.join(here, "shared.jsx")).read(), open(os.path.join(here, "..", "..", "common", "compare.jsx")).read()]
 names = []
 for path in sorted(glob.glob(os.path.join(here, "lessons", "*.jsx"))):
     key = os.path.basename(path)[:-4].split("-", 1)[1]

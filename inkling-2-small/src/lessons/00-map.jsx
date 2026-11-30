@@ -48,7 +48,7 @@ const Plain = ({ title, sub }) => (
 function PipelineFigure() {
   return (
     <div className="flex flex-col items-stretch">
-      <Track label="Pretraining" note="Next-token prediction on raw documents. About 12.2T tokens." tint="bg-wash">
+      <Track label="Pretraining" note="Next-token prediction on raw documents. 12.2T tokens." tint="bg-wash">
         <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
           <div className="grow basis-0"><StageBox to="pretrain" title="H1 · broad mix" sub="8.4T tokens of text, code and images, in NVFP4" /></div>
           <RightArrow />
@@ -106,12 +106,7 @@ function Lesson() {
         </Lead>
       </header>
 
-      <StatsRow columns={4}>
-        <StatCard label="Training tokens"><StatCardValue>~12.55T</StatCardValue><StatCardCaption>four phases, H1 to H4</StatCardCaption></StatCard>
-        <StatCard label="RL rollouts"><StatCardValue>17M+</StatCardValue><StatCardCaption>one run, 1,075 steps</StatCardCaption></StatCard>
-        <StatCard label="RL compute"><StatCardValue>4×10²³</StatCardValue><StatCardCaption>FLOPs, 2,048 GPUs, 9 days</StatCardCaption></StatCard>
-        <StatCard label="Longest rollouts"><StatCardValue>1.5M</StatCardValue><StatCardCaption>tokens at p99, 4 hours</StatCardCaption></StatCard>
-      </StatsRow>
+      <ModelStats model="inkling" />
 
       <Panel title="The pipeline" caption="Each box opens the lesson that explains it; the number is the lesson. Read top to bottom.">
         <PipelineFigure />
@@ -164,6 +159,8 @@ function Lesson() {
           context and comparisons with other labs; anything that comes only from that review is labelled "per the Zhihu review".
         </P>
       </section>
+
+      <CompareSection current="inkling" />
 
       <section className="flex flex-col gap-3">
         <H3>Words used throughout</H3>

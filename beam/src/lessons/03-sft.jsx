@@ -391,7 +391,7 @@ function Lesson() {
         <P>
           The demonstrations therefore come from the model's own rollouts. A prior Beam checkpoint, one that had already been
           trained on calibration tasks during RL, was sampled 16 times per question at six
-          {" "}<Term def="A setting that controls how much the model reasons before answering. Lesson 2 covers how it is trained.">reasoning efforts</Term>.
+          {" "}<Term def="A setting that controls how much the model reasons before answering. Lesson 4 covers how it is trained.">reasoning efforts</Term>.
           (The report does not say whether that is 16 in total or 16 per effort.) A question is used only if those samples
           agree about which side of the boundary it is on.
         </P>
